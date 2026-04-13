@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'core/theme.dart';
+import 'core/config.dart';
 import 'pages/dashboard_page.dart';
 import 'pages/insights_page.dart';
 import 'pages/controls_page.dart';
@@ -8,10 +9,9 @@ import 'pages/controls_page.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   
-  // TODO: Replace with your actual Supabase credentials
   await Supabase.initialize(
-    url: 'https://lpsyjncpfgcekpvbkhpp.supabase.co',
-    anonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imxwc3lqbmNwZmdjZWtwdmJraHBwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwMjEwMzgsImV4cCI6MjA5MTU5NzAzOH0.sK6vdtqUTygGDf68tQmCJg83J1qON878Xk4lArvd2yA',
+    url: SupabaseConfig.url,
+    anonKey: SupabaseConfig.anonKey,
   );
 
   runApp(const VizEnergyApp());
